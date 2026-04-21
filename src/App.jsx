@@ -1,11 +1,48 @@
 import { useState } from 'react'
+import TaskInput from './components/TaskInput'
+import TaskList from './components/TaskList'
 import './App.css'
 
 function App() {
+  const [tasks, setTasks] = useState([
+    { id: 1, text: 'Sample task 1', completed: false },
+    { id: 2, text: 'Sample task 2', completed: true },
+  ])
+
+  const addTask = (text) => {
+    const newTask = {
+      id: Date.now(),
+      text,
+      completed: false
+    }
+    setTasks([...tasks, newTask])
+  }
+
+  const toggleTask = (id) => {
+    setTasks(tasks.map(task =>
+      task.id === id ? { ...task, completed: !task.completed } : task
+    ))
+  }
+
+  const deleteTask = (id) => {
+    setTasks(tasks.filter(task => task.id !== id))
+  }
+
   return (
     <div className="app">
-      <h1>Todo List App</h1>
-      <p>Loading...</p>
+      <div className="container">
+        <header>
+          <h1>Todo List</h1>
+        </header>
+        <main>
+          <TaskInput onAdd={addTask} />
+          <TaskList
+            tasks={tasks}
+            onToggle={toggleTask}
+            onDelete={deleteTask}
+          />
+        </main>
+      </div>
     </div>
   )
 }
