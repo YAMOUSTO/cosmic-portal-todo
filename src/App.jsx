@@ -1,13 +1,31 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import TaskInput from './components/TaskInput'
 import TaskList from './components/TaskList'
+import TaskFilter, { FILTERS } from './components/TaskFilter'
 import './App.css'
 
+const STORAGE_KEY = 'todo-list-tasks'
+
 function App() {
-  const [tasks, setTasks] = useState([
-    { id: 1, text: 'Sample task 1', completed: false },
-    { id: 2, text: 'Sample task 2', completed: true },
-  ])
+  const [tasks, setTasks] = useState([])
+  const [filter, setFilter] = useState(FILTERS.ALL)
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        setTasks(JSON.parse(saved))
+      } catch (e) {
+        console.error('Failed to load tasks from localStorage')
+      }
+    }
+  }, [])
+
+  // Save to localStorage on every change
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+  }, [tasks])
 
   const addTask = (text) => {
     const newTask = {
@@ -34,6 +52,16 @@ function App() {
     ))
   }
 
+  // Filter tasks based on current filter
+  const filteredTasks = tasks.filter(task => {
+    if (filter === FILTERS.ACTIVE) return !task.completed
+    if (filter === FILTERS.COMPLETED) return task.completed
+    return true
+  })
+
+  // Calculate task counts
+  const activeCount = tasks.filter(task => !task.completed).length
+
   return (
     <div className="app">
       <div className="container">
@@ -43,10 +71,15 @@ function App() {
         <main>
           <TaskInput onAdd={addTask} />
           <TaskList
-            tasks={tasks}
+            tasks={filteredTasks}
             onToggle={toggleTask}
             onDelete={deleteTask}
             onEdit={editTask}
+          />
+          <TaskFilter
+            currentFilter={filter}
+            onFilterChange={setFilter}
+            taskCounts={{ active: activeCount }}
           />
         </main>
       </div>
