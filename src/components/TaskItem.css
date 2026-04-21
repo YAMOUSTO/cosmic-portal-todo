@@ -46,3 +46,64 @@
   background-color: #ff4444;
   color: white;
 }
+
+.edit-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #646cff;
+  background-color: transparent;
+  border: 1px solid #646cff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-btn:hover {
+  background-color: #646cff;
+  color: white;
+}
+
+.task-item.editing {
+  background-color: #f0f8ff;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #646cff;
+  border-radius: 4px;
+  outline: none;
+}
+
+.save-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #28a745;
+  background-color: transparent;
+  border: 1px solid #28a745;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-btn:hover {
+  background-color: #28a745;
+  color: white;
+}
+
+.cancel-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #6c757d;
+  background-color: transparent;
+  border: 1px solid #6c757d;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  background-color: #6c757d;
+  color: white;
+}

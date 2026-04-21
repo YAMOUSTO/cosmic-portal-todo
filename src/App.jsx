@@ -28,6 +28,12 @@ function App() {
     setTasks(tasks.filter(task => task.id !== id))
   }
 
+  const editTask = (id, newText) => {
+    setTasks(tasks.map(task =>
+      task.id === id ? { ...task, text: newText } : task
+    ))
+  }
+
   return (
     <div className="app">
       <div className="container">
@@ -40,6 +46,7 @@ function App() {
             tasks={tasks}
             onToggle={toggleTask}
             onDelete={deleteTask}
+            onEdit={editTask}
           />
         </main>
       </div>
