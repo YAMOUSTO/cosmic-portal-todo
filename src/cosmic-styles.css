@@ -1,0 +1,639 @@
+/* Cosmic Portal - Main Styles */
+
+:root {
+  --cosmic-bg: #0a0a14;
+  --cosmic-primary: #6366f1;
+  --cosmic-secondary: #8b5cf6;
+  --cosmic-accent: #06b6d4;
+  --cosmic-glow: rgba(99, 102, 241, 0.5);
+  --cosmic-text: #e2e8f0;
+  --cosmic-text-dim: #94a3b8;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cosmic-bg);
+  font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  color: var(--cosmic-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Entrance animations */
+@keyframes cosmicFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes starGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px var(--cosmic-glow));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px var(--cosmic-accent));
+  }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+/* App Container */
+.cosmic-app {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+              var(--cosmic-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1rem;
+}
+
+/* Glass Container */
+.cosmic-container {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 
+    0 0 60px rgba(99, 102, 241, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: cosmicFadeIn 0.8s ease-out;
+}
+
+/* Header */
+.cosmic-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.cosmic-logo {
+  position: relative;
+  display: inline-block;
+}
+
+.cosmic-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: starGlow 3s ease-in-out infinite;
+  letter-spacing: -0.02em;
+}
+
+.cosmic-subtitle {
+  font-size: 0.9rem;
+  color: var(--cosmic-text-dim);
+  margin-top: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Task Input */
+.cosmic-input-wrapper {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.cosmic-input {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  font-size: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  color: var(--cosmic-text);
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.cosmic-input::placeholder {
+  color: var(--cosmic-text-dim);
+}
+
+.cosmic-input:focus {
+  border-color: var(--cosmic-primary);
+  box-shadow: 
+    0 0 20px rgba(99, 102, 241, 0.2),
+    inset 0 0 20px rgba(99, 102, 241, 0.05);
+}
+
+/* Portal Button */
+/* Portal Button with Particle Effects */
+.portal-btn-wrapper {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+}
+
+.cosmic-add-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--cosmic-primary) 0%, var(--cosmic-secondary) 100%);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.cosmic-add-btn.hovered {
+  transform: scale(1.08);
+  box-shadow: 
+    0 0 30px rgba(99, 102, 241, 0.6),
+    0 0 60px rgba(139, 92, 246, 0.3);
+}
+
+.cosmic-add-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.cosmic-add-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.cosmic-add-btn:active {
+  transform: scale(0.92);
+}
+
+.portal-btn-content {
+  position: relative;
+  z-index: 1;
+}
+
+.portal-glow {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #818cf8, #c084fc, #22d3ee);
+  border-radius: 14px;
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.cosmic-add-btn:hover + .portal-glow,
+.portal-btn-wrapper:hover .portal-glow {
+  opacity: 0.5;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+.portal-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Fade In Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Floating Card Parallax */
+.floating-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Task List */
+.cosmic-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Task Item */
+.cosmic-task {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  animation: floatIn 0.4s ease-out;
+}
+
+.cosmic-task:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--glass-border);
+  transform: translateX(4px);
+}
+
+/* Custom Checkbox */
+.cosmic-checkbox {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.cosmic-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.cosmic-checkbox .checkmark {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--cosmic-text-dim);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.cosmic-checkbox input:checked + .checkmark {
+  background: linear-gradient(135deg, var(--cosmic-primary) 0%, var(--cosmic-accent) 100%);
+  border-color: transparent;
+  animation: pulse 0.3s ease;
+}
+
+.cosmic-checkbox .checkmark::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 11px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s ease;
+}
+
+.cosmic-checkbox input:checked + .checkmark::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.cosmic-task.completed .task-text {
+  text-decoration: line-through;
+  color: var(--cosmic-text-dim);
+  opacity: 0.6;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--cosmic-text);
+  word-break: break-word;
+}
+
+/* Task Buttons */
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cosmic-task:hover .task-actions {
+  opacity: 1;
+}
+
+.task-btn {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.edit-btn {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+.edit-btn:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+.delete-btn {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.4);
+}
+
+/* Edit Mode */
+.cosmic-task.editing {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: var(--cosmic-primary);
+}
+
+.edit-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--cosmic-text);
+  outline: none;
+  font-family: inherit;
+}
+
+.edit-input:focus {
+  border-color: var(--cosmic-primary);
+}
+
+.save-btn {
+  background: var(--cosmic-primary);
+  color: white;
+}
+
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cosmic-text);
+}
+
+/* Filter */
+.cosmic-filter {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.filter-btn {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cosmic-text-dim);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.filter-btn:hover {
+  border-color: var(--cosmic-primary);
+  color: var(--cosmic-text);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--cosmic-primary) 0%, var(--cosmic-secondary) 100%);
+  border-color: transparent;
+  color: white;
+}
+
+/* Task Count */
+.task-count {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--cosmic-text-dim);
+}
+
+.task-count strong {
+  color: var(--cosmic-accent);
+}
+
+/* Empty State */
+.empty-cosmic {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--cosmic-text-dim);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .cosmic-container {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .cosmic-title {
+    font-size: 1.75rem;
+  }
+
+  .cosmic-input {
+    padding: 1rem 1.25rem;
+    padding-right: 4rem;
+  }
+
+  .task-actions {
+    opacity: 1;
+  }
+}
+
+/* Portal Button - Enhanced */
+.cosmic-input-wrapper {
+  position: relative;
+}
+
+.cosmic-add-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--cosmic-primary) 0%, var(--cosmic-secondary) 100%);
+  color: white;
+  font-size: 1.75rem;
+  font-weight: 300;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cosmic-add-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%);
+}
+
+.cosmic-add-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 
+    0 0 30px rgba(99, 102, 241, 0.6),
+    0 0 50px rgba(139, 92, 246, 0.3);
+}
+
+.cosmic-add-btn:hover::before {
+  transform: translateX(100%);
+  transition: transform 0.6s ease;
+}
+
+.cosmic-add-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Cosmic Task Delete Animation */
+.cosmic-task.deleting {
+  animation: taskVanish 0.3s ease-out forwards;
+}
+
+@keyframes taskVanish {
+  to {
+    opacity: 0;
+    transform: translateX(50px) scale(0.8);
+    filter: blur(10px);
+  }
+}
+
+/* Staggered task animations */
+.cosmic-task {
+  animation: floatIn 0.4s ease-out backwards;
+}
+
+.cosmic-task:nth-child(1) { animation-delay: 0s; }
+.cosmic-task:nth-child(2) { animation-delay: 0.05s; }
+.cosmic-task:nth-child(3) { animation-delay: 0.1s; }
+.cosmic-task:nth-child(4) { animation-delay: 0.15s; }
+.cosmic-task:nth-child(5) { animation-delay: 0.2s; }
+.cosmic-task:nth-child(6) { animation-delay: 0.25s; }
+.cosmic-task:nth-child(7) { animation-delay: 0.3s; }
+.cosmic-task:nth-child(8) { animation-delay: 0.35s; }
+.cosmic-task:nth-child(9) { animation-delay: 0.4s; }
+.cosmic-task:nth-child(10) { animation-delay: 0.45s; }
+
+/* Input focus glow effect */
+.cosmic-input:focus {
+  border-color: var(--cosmic-accent);
+  box-shadow: 
+    0 0 25px rgba(6, 182, 212, 0.25),
+    inset 0 0 25px rgba(6, 182, 212, 0.08);
+}
+
+/* Animated gradient border on container */
+.cosmic-container::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, 
+    rgba(99, 102, 241, 0.5), 
+    rgba(139, 92, 246, 0.3),
+    rgba(6, 182, 212, 0.5),
+    rgba(99, 102, 241, 0.5)
+  );
+  background-size: 300% 300%;
+  animation: gradientFlow 8s ease infinite;
+  z-index: -1;
+  filter: blur(1px);
+  opacity: 0.7;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
